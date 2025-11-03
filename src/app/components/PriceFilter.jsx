@@ -2,10 +2,8 @@
 
 export default function PriceFilter({ maxPrice, onMaxPriceChange }) {
   return (
-    <div className="mb-4">
-      <label className="block text-sm font-semibold text-gray-700 mb-2">
-        Max Price: ${maxPrice}
-      </label>
+    <div className="filter-group">
+      <label className="filter-label">Max Price: ${maxPrice}</label>
       <input
         type="range"
         min="0"
@@ -13,9 +11,9 @@ export default function PriceFilter({ maxPrice, onMaxPriceChange }) {
         step="50"
         value={maxPrice}
         onChange={(e) => onMaxPriceChange(Number(e.target.value))}
-        className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+        className="filter-range"
       />
-      <div className="flex justify-between text-xs text-gray-500 mt-1">
+      <div className="range-labels">
         <span>$0</span>
         <span>$1500</span>
       </div>

@@ -15,7 +15,6 @@ export default function Catalog() {
   const [maxPrice, setMaxPrice] = useState(1500);
   const [cart, setCart] = useState([]);
 
-  // Fetch products on mount
   useEffect(() => {
     const loadProducts = async () => {
       try {
@@ -35,32 +34,14 @@ export default function Catalog() {
     loadProducts();
   }, []);
 
-  // Simulate stock updates with cleanup
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setProducts((prevProducts) =>
-        prevProducts.map((product) => {
-          const change = Math.floor(Math.random() * 5) - 2;
-          const newStock = Math.max(0, Math.min(20, product.stock + change));
-          return { ...product, stock: newStock };
-        })
-      );
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  // Get unique categories
   const categories = [...new Set(products.map((p) => p.category))];
 
-  // Filter products
   const filteredProducts = products.filter((product) => {
     const categoryMatch = selectedCategory === 'All' || product.category === selectedCategory;
     const priceMatch = product.price <= maxPrice;
     return categoryMatch && priceMatch;
   });
 
-  // Add to cart handler
   const handleAddToCart = (product) => {
     setCart((prevCart) => {
       const existingItem = prevCart.find((item) => item.id === product.id);
@@ -75,7 +56,6 @@ export default function Catalog() {
     });
   };
 
-  // Decrement cart item
   const handleDecrement = (productId) => {
     setCart((prevCart) => {
       const item = prevCart.find((i) => i.id === productId);
@@ -88,25 +68,24 @@ export default function Catalog() {
     });
   };
 
-  // Reset cart
   const handleReset = () => {
     setCart([]);
   };
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <header className="bg-blue-600 text-white py-6 shadow-lg">
-        <div className="container mx-auto px-4">
-          <h1 className="text-3xl font-bold">Mini-Storefront</h1>
-          <p className="text-blue-100 mt-1">Browse and shop our products</p>
+    <div className="app-container">
+      <header className="app-header">
+        <div className="header-content">
+          <h1 className="header-title">Mini-Storefront</h1>
+          <p className="header-subtitle">Browse and shop our products</p>
         </div>
       </header>
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          <div className="lg:col-span-1">
-            <div className="bg-white rounded-lg shadow-md p-6 mb-6">
-              <h2 className="text-xl font-bold text-gray-800 mb-4">Filters</h2>
+      <div className="main-content">
+        <div className="layout-grid">
+          <aside className="sidebar">
+            <div className="filters-container">
+              <h2 className="section-title">Filters</h2>
               <CategoryFilter
                 categories={categories}
                 selectedCategory={selectedCategory}
@@ -122,9 +101,9 @@ export default function Catalog() {
               onDecrement={handleDecrement}
               onReset={handleReset}
             />
-          </div>
+          </aside>
 
-          <div className="lg:col-span-3">
+          <main className="products-area">
             <StatusMessage
               loading={loading}
               error={error}
@@ -136,7 +115,7 @@ export default function Catalog() {
                 onAddToCart={handleAddToCart}
               />
             )}
-          </div>
+          </main>
         </div>
       </div>
     </div>
